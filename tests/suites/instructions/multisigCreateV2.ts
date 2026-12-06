@@ -84,6 +84,41 @@ describe("Instructions / multisig_create_v2", () => {
     );
   });
 
+  it("error: treasury is not the program config treasury", async () => {
+    const creator = await generateFundedKeypair(connection);
+
+    const createKey = Keypair.generate();
+    const [multisigPda] = multisig.getMultisigPda({
+      createKey: createKey.publicKey,
+      programId,
+    });
+
+    await assert.rejects(
+      () =>
+        multisig.rpc.multisigCreateV2({
+          connection,
+          // Any key other than `ProgramConfig.treasury` is rejected, including the creator.
+          treasury: creator.publicKey,
+          creator,
+          multisigPda,
+          configAuthority: null,
+          timeLock: 0,
+          threshold: 1,
+          members: [
+            {
+              key: members.almighty.publicKey,
+              permissions: Permissions.all(),
+            },
+          ],
+          createKey,
+          rentCollector: null,
+          sendOptions: { skipPreflight: true },
+          programId,
+        }),
+      /Invalid account provided/
+    );
+  });
+
   it("error: missing signature from `createKey`", async () => {
     const creator = await generateFundedKeypair(connection);
 
