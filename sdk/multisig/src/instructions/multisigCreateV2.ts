@@ -19,6 +19,12 @@ export function multisigCreateV2({
   memo,
   programId = PROGRAM_ID,
 }: {
+  /**
+   * The program treasury that receives the multisig creation fee.
+   * Must be the `treasury` stored in the `ProgramConfig` account; the program rejects any other key
+   * with `InvalidAccount`, even when the creation fee is 0. Read it with
+   * `accounts.ProgramConfig.fromAccountAddress(connection, getProgramConfigPda({})[0])`.
+   */
   treasury: PublicKey;
   creator: PublicKey;
   multisigPda: PublicKey;

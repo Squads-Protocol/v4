@@ -54,6 +54,38 @@ const [vaultPda] = multisig.getVaultPda({
 });
 ```
 
+To create a new multisig instead, pass the program treasury from the `ProgramConfig` account.
+The program rejects any other `treasury` key with `InvalidAccount`, even when the creation fee is 0:
+```typescript
+const { ProgramConfig } = multisig.accounts;
+
+const programConfigPda = multisig.getProgramConfigPda({})[0];
+const programConfig = await ProgramConfig.fromAccountAddress(
+    connection,
+    programConfigPda
+);
+
+const createKey = Keypair.generate();
+const [multisigPda] = multisig.getMultisigPda({
+    createKey: createKey.publicKey,
+});
+
+await multisig.rpc.multisigCreateV2({
+    connection,
+    treasury: programConfig.treasury,
+    createKey,
+    creator,
+    multisigPda,
+    configAuthority: null,
+    threshold: 1,
+    members: [
+        { key: creator.publicKey, permissions: multisig.types.Permissions.all() },
+    ],
+    timeLock: 0,
+    rentCollector: null,
+});
+```
+
 From here, you can create your first vault transaction:
 ```typescript
 const transactionIndex = 1n;
