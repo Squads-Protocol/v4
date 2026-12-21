@@ -19,6 +19,7 @@ import "./suites/instructions/transactionBufferExtend";
 import "./suites/instructions/vaultBatchTransactionAccountClose";
 import "./suites/instructions/vaultTransactionAccountsClose";
 import "./suites/instructions/vaultTransactionCreateFromBuffer";
+import "./suites/memo-size";
 import "./suites/multisig-sdk";
 
 // // Uncomment to enable the heapTest instruction testing
