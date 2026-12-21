@@ -129,6 +129,15 @@
   resolved "https://registry.yarnpkg.com/@esbuild/win32-x64/-/win32-x64-0.19.12.tgz#c57c8afbb4054a3ab8317591a0b7320360b444ae"
   integrity sha512-T1QyPSDCyMXaO3pzBkF96E8xMkiRYbUEZADd29SyPGabqxMViNoii+NcK7eWJAEoU6RZyEm5lVSIjTmcdoB9HA==
 
+"@gerrit0/mini-shiki@^1.24.0":
+  version "1.27.2"
+  resolved "https://registry.yarnpkg.com/@gerrit0/mini-shiki/-/mini-shiki-1.27.2.tgz#cf2a9fcb08a6581c78fc94821f0c854ec4b9f899"
+  integrity sha512-GeWyHz8ao2gBiUW4OJnQDxXQnFgZQwwQk05t/CVVgNBN7/rK8XZ7xY6YhLVv9tH3VppWWmr9DCl3MwemB/i+Og==
+  dependencies:
+    "@shikijs/engine-oniguruma" "^1.27.2"
+    "@shikijs/types" "^1.27.2"
+    "@shikijs/vscode-textmate" "^10.0.1"
+
 "@isaacs/cliui@^8.0.2":
   version "8.0.2"
   resolved "https://registry.npmjs.org/@isaacs/cliui/-/cliui-8.0.2.tgz"
@@ -348,6 +357,57 @@
   resolved "https://registry.yarnpkg.com/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.12.1.tgz#cd8d175e001c212d5ac71c7827ef1d5c5e14494c"
   integrity sha512-n+vkrSyphvmU0qkQ6QBNXCGr2mKjhP08mPRM/Xp5Ck2FV4NrHU+y6axzDeixUrCBHVUS51TZhjqrKBBsHLKb2Q==
 
+"@shikijs/engine-oniguruma@^1.27.2":
+  version "1.29.2"
+  resolved "https://registry.yarnpkg.com/@shikijs/engine-oniguruma/-/engine-oniguruma-1.29.2.tgz#d879717ced61d44e78feab16f701f6edd75434f1"
+  integrity sha512-7iiOx3SG8+g1MnlzZVDYiaeHe7Ez2Kf2HrJzdmGwkRisT7r4rak0e655AcM/tF9JG/kg5fMNYlLLKglbN7gBqA==
+  dependencies:
+    "@shikijs/types" "1.29.2"
+    "@shikijs/vscode-textmate" "^10.0.1"
+
+"@shikijs/types@1.29.2", "@shikijs/types@^1.27.2":
+  version "1.29.2"
+  resolved "https://registry.yarnpkg.com/@shikijs/types/-/types-1.29.2.tgz#a93fdb410d1af8360c67bf5fc1d1a68d58e21c4f"
+  integrity sha512-VJjK0eIijTZf0QSTODEXCqinjBn0joAHQ+aPSBzrv4O2d/QSbsMw+ZeSRx03kV34Hy7NzUvV/7NqfYGRLrASmw==
+  dependencies:
+    "@shikijs/vscode-textmate" "^10.0.1"
+    "@types/hast" "^3.0.4"
+
+"@shikijs/vscode-textmate@^10.0.1":
+  version "10.1.0"
+  resolved "https://registry.yarnpkg.com/@shikijs/vscode-textmate/-/vscode-textmate-10.1.0.tgz#de59840c1d9903b5f5732dbc7852437003d35f11"
+  integrity sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==
+
+"@solana/accounts@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/accounts/-/accounts-8.7.0.tgz#a79759d1f1aaf3b3f50531b435bdb88d502fc728"
+  integrity sha512-gn5NQ6Rnuhosb0MmqSa9zQ5HncNnn9aDnCRtky5P3kHFZqCyaJp00wFuyzP9SWXtec+9/LhR15LowSeXyVgBgQ==
+  dependencies:
+    "@solana/addresses" "8.7.0"
+    "@solana/codecs-core" "8.7.0"
+    "@solana/codecs-strings" "8.7.0"
+    "@solana/errors" "8.7.0"
+    "@solana/rpc-spec" "8.7.0"
+    "@solana/rpc-types" "8.7.0"
+
+"@solana/addresses@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/addresses/-/addresses-8.7.0.tgz#092395abac4ae307316e71933ef6af1bb80cad40"
+  integrity sha512-GLa7LQbMWyBB1FQkG3B6t/6Mq/h1J2FTwgI2Ny60hjpvhH+LjNqBbjpRp7CZsgZEdCakn2wlAjUdfUgB0ktmqA==
+  dependencies:
+    "@solana/assertions" "8.7.0"
+    "@solana/codecs-core" "8.7.0"
+    "@solana/codecs-strings" "8.7.0"
+    "@solana/errors" "8.7.0"
+    "@solana/nominal-types" "8.7.0"
+
+"@solana/assertions@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/assertions/-/assertions-8.7.0.tgz#eb80f23a598c55e3e8eae706e6df2471ec527d34"
+  integrity sha512-sUVGvsSQzc71KxAzzosvsdnbz54uQR/zZygfql/KVzyvDTtWD2uIux+6ce0CeRATAbcLrEIcsDRST2R4Zcu+Jw==
+  dependencies:
+    "@solana/errors" "8.7.0"
+
 "@solana/buffer-layout-utils@^0.2.0":
   version "0.2.0"
   resolved "https://registry.npmjs.org/@solana/buffer-layout-utils/-/buffer-layout-utils-0.2.0.tgz"
@@ -365,6 +425,386 @@
   dependencies:
     buffer "~6.0.3"
 
+"@solana/codecs-core@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/codecs-core/-/codecs-core-8.7.0.tgz#5fba4276a99e0fec185112ad2968c809569167e4"
+  integrity sha512-MZTyXnCRVyBL1uTZhAXV8zyaEdLgkRqwOqpOKlPrBAXFDYfrfMQTkF1tpGsq87wGhUFVLkl/Tg3Sy8ofN8gqTA==
+  dependencies:
+    "@solana/errors" "8.7.0"
+
+"@solana/codecs-data-structures@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/codecs-data-structures/-/codecs-data-structures-8.7.0.tgz#71bcee594cff454caee6a978892e23af394f388e"
+  integrity sha512-gBc6nXVmyTWh3rFV8GhycoNX9KX/ZfQhLwGi7tsWnExhWEkwNQaH4cf7dwY1GkRz3znAJKc6Gcs1PCOxFfHojw==
+  dependencies:
+    "@solana/codecs-core" "8.7.0"
+    "@solana/codecs-numbers" "8.7.0"
+    "@solana/errors" "8.7.0"
+
+"@solana/codecs-numbers@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/codecs-numbers/-/codecs-numbers-8.7.0.tgz#18ca0603be7bae1a99156d8dcf3e2ef122556d6e"
+  integrity sha512-4nY7Yl85WbBpSW6104Bo3H8Xi1gdfrg/293nUx3W9UffbZAoF5I7AroYtznJ1gM3B+N4/Tx9rJTHAabWKKhjgw==
+  dependencies:
+    "@solana/codecs-core" "8.7.0"
+    "@solana/errors" "8.7.0"
+
+"@solana/codecs-strings@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/codecs-strings/-/codecs-strings-8.7.0.tgz#7b07d7ce5f18ec15ab696987abcd9169b6cc03f8"
+  integrity sha512-ItHIeisiJRAyGmnXy7pm+kbs2Xrb+3CKrY8GuZzyU/UgZskP6FMQ6rTcEh7ApY2rYbofJK992oVogCPYG9N6rg==
+  dependencies:
+    "@solana/codecs-core" "8.7.0"
+    "@solana/codecs-numbers" "8.7.0"
+    "@solana/errors" "8.7.0"
+
+"@solana/codecs@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/codecs/-/codecs-8.7.0.tgz#0f2a38e2726948859109c2ef4c011d1d56933df3"
+  integrity sha512-wbfJsbN3X/yKAvXniBLJFSQlibr1YNnBeDFpBnuz/mB4RwUonB6r6AO9GXS0WsGDJbqkXktWNMBYzFYHEw766g==
+  dependencies:
+    "@solana/codecs-core" "8.7.0"
+    "@solana/codecs-data-structures" "8.7.0"
+    "@solana/codecs-numbers" "8.7.0"
+    "@solana/codecs-strings" "8.7.0"
+    "@solana/fixed-points" "8.7.0"
+    "@solana/options" "8.7.0"
+
+"@solana/compat@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/compat/-/compat-8.7.0.tgz#b7d5eb45ce174cd17c5a49b4d2f22637b9c7467c"
+  integrity sha512-n5BxBnovSTEWajk8TluNLnkspqR3ky8gk9ylxKZ83OgwHQYkapDPfAKPl6COgyJQ0KuaPk9kx+SEc0Y/vItuSg==
+  dependencies:
+    "@solana/addresses" "8.7.0"
+    "@solana/codecs-core" "8.7.0"
+    "@solana/errors" "8.7.0"
+    "@solana/instructions" "8.7.0"
+    "@solana/keys" "8.7.0"
+    "@solana/transactions" "8.7.0"
+
+"@solana/errors@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/errors/-/errors-8.7.0.tgz#b95475fa5d668930e51fc8ebc5f00646181c0c8e"
+  integrity sha512-q6Rg7VqT7fQrVJ0m3/Vx1Hy8zFBzUSRovqMzpZTnX+4hztEL5jT7bRjx9FS0SGqZGBIP4WPigh7Sa5JNmRXcxg==
+  dependencies:
+    chalk "5.6.2"
+    commander "15.1.0"
+
+"@solana/fast-stable-stringify@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/fast-stable-stringify/-/fast-stable-stringify-8.7.0.tgz#68082fdcb13bb8c72c0028d1649afd1eca53727b"
+  integrity sha512-WJBZ+R5LmfTXKRowPFEMDhGRr2csONpFACYCeqA4iFwmmEdJM3GLOhmt1E+X796igaLUKA/3njInCqPaUGNFrQ==
+
+"@solana/fixed-points@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/fixed-points/-/fixed-points-8.7.0.tgz#2e0d92573f44034f7b3e3775651e3fe284ef04ea"
+  integrity sha512-PR4ITOAmVqNDTAEw0nRe5vlCn+EnC7SpB+64nKzycOTOfKLo+k18SI+BMxEFNbxhMCbqlwMXTUHxxMgop/X80A==
+  dependencies:
+    "@solana/codecs-core" "8.7.0"
+    "@solana/errors" "8.7.0"
+
+"@solana/functional@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/functional/-/functional-8.7.0.tgz#059d2c29e4fa5a57333696b1ceb563cf36dddadb"
+  integrity sha512-IcODqBpt9DzlM7UohIqFmcveV8LhJtjnRQU5ysBd1w8FPMyaoYN5rE+eLrMmkybTIsNkCe+3zIo/2KZP0GmQuQ==
+
+"@solana/instruction-plans@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/instruction-plans/-/instruction-plans-8.7.0.tgz#a7e24af37da90e86baa4062be0ef93cd2414ace5"
+  integrity sha512-Z9HuwUHn4ZZt2U71g/9E2z7pQrnrJYdfCo+77v0037BVzbOa+N0WjNIJbwTWY5buqdwQodFSipOHYhLfydr4wA==
+  dependencies:
+    "@solana/errors" "8.7.0"
+    "@solana/instructions" "8.7.0"
+    "@solana/keys" "8.7.0"
+    "@solana/promises" "8.7.0"
+    "@solana/transaction-messages" "8.7.0"
+    "@solana/transactions" "8.7.0"
+
+"@solana/instructions@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/instructions/-/instructions-8.7.0.tgz#472810dafbad1d8d1249a407c5dcf32f93b30ba1"
+  integrity sha512-YKfDygLpLLSmCxJeUr2NUsUODkFmCHZtgBQvFDjAqk5y4OSCSfoDVdfnIH3c4otT2ysTgayw2rfPT99q3ArhgA==
+  dependencies:
+    "@solana/codecs-core" "8.7.0"
+    "@solana/errors" "8.7.0"
+
+"@solana/keys@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/keys/-/keys-8.7.0.tgz#43991b32978218e51b04ca1120680f9a4eacfcc0"
+  integrity sha512-VMAtJuXosJ83WVr9gcjs/GMfiZH7nceZ9QWSZjn6WlGwrIgzy71rd2wreXL/G1n3sctA5MPetmzGqBJSkt4kwA==
+  dependencies:
+    "@solana/assertions" "8.7.0"
+    "@solana/codecs-core" "8.7.0"
+    "@solana/codecs-strings" "8.7.0"
+    "@solana/errors" "8.7.0"
+    "@solana/nominal-types" "8.7.0"
+    "@solana/promises" "8.7.0"
+
+"@solana/kit@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/kit/-/kit-8.7.0.tgz#f86f462a69653cb90cc7d86e77662f42105fb3f7"
+  integrity sha512-Oe8FbxrdxZIudY+Ofl0aAlMyssURKqMlP2YgS/jrNGC04lsFJkwBAXnjnQoP65vFYOPeLtxZ3808tHCCJ+meWQ==
+  dependencies:
+    "@solana/accounts" "8.7.0"
+    "@solana/addresses" "8.7.0"
+    "@solana/codecs" "8.7.0"
+    "@solana/errors" "8.7.0"
+    "@solana/functional" "8.7.0"
+    "@solana/instruction-plans" "8.7.0"
+    "@solana/instructions" "8.7.0"
+    "@solana/keys" "8.7.0"
+    "@solana/offchain-messages" "8.7.0"
+    "@solana/plugin-core" "8.7.0"
+    "@solana/plugin-interfaces" "8.7.0"
+    "@solana/program-client-core" "8.7.0"
+    "@solana/programs" "8.7.0"
+    "@solana/promises" "8.7.0"
+    "@solana/rpc" "8.7.0"
+    "@solana/rpc-api" "8.7.0"
+    "@solana/rpc-parsed-types" "8.7.0"
+    "@solana/rpc-spec-types" "8.7.0"
+    "@solana/rpc-subscriptions" "8.7.0"
+    "@solana/rpc-types" "8.7.0"
+    "@solana/signers" "8.7.0"
+    "@solana/subscribable" "8.7.0"
+    "@solana/sysvars" "8.7.0"
+    "@solana/transaction-confirmation" "8.7.0"
+    "@solana/transaction-introspection" "8.7.0"
+    "@solana/transaction-messages" "8.7.0"
+    "@solana/transactions" "8.7.0"
+
+"@solana/nominal-types@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/nominal-types/-/nominal-types-8.7.0.tgz#de3547a3a0173d1d4f4da8b5322a5ecc03fd5b70"
+  integrity sha512-9FhVkl+r2XsvR9uwQVDc1UNJQbpJvY7iIP43umq1XAl6MDEGzOj1qeIQshcwFACPdLxbmYAebhBkIzAXFS+ktA==
+
+"@solana/offchain-messages@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/offchain-messages/-/offchain-messages-8.7.0.tgz#2d72f72ac17a903fabbafc998ed4df99fdbddc9e"
+  integrity sha512-6iwmuMDbAAKCfctSZDwktea9q1sLOH8g2ambnGCfWwGThFFseGSGCnV8vw1/DJX1e0Z7BXntY8K/dyYoV6F/rw==
+  dependencies:
+    "@solana/addresses" "8.7.0"
+    "@solana/codecs-core" "8.7.0"
+    "@solana/codecs-data-structures" "8.7.0"
+    "@solana/codecs-numbers" "8.7.0"
+    "@solana/codecs-strings" "8.7.0"
+    "@solana/errors" "8.7.0"
+    "@solana/keys" "8.7.0"
+    "@solana/nominal-types" "8.7.0"
+
+"@solana/options@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/options/-/options-8.7.0.tgz#2030848b9052d671293a2b500157b001aef011ea"
+  integrity sha512-fVogDi+DQm9lkgJ00k7L8QqTs6rzD10/B2uUGLDWKR+rgT756lSD1VeNo4Yo8Cv7BKsfm7yMnMOK6uyWar5oeA==
+  dependencies:
+    "@solana/codecs-core" "8.7.0"
+    "@solana/codecs-data-structures" "8.7.0"
+    "@solana/codecs-numbers" "8.7.0"
+    "@solana/codecs-strings" "8.7.0"
+    "@solana/errors" "8.7.0"
+
+"@solana/plugin-core@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/plugin-core/-/plugin-core-8.7.0.tgz#1f2a3e2d2ed2afb173ee0ff8b83879ae67955ba3"
+  integrity sha512-+Q3Udh7c8gw7cX+TcdaNirGKpbZorBiIuvY0CQxEk+IQ+VAFoiHcDXVLQxnzS4wvR9nM++684jqH3HwRWDh+Gg==
+
+"@solana/plugin-interfaces@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/plugin-interfaces/-/plugin-interfaces-8.7.0.tgz#2f8277027be0bcb57cc348aee2ae364bc9411bb2"
+  integrity sha512-F7h+iqqjaNt177SFW0h+JDS/91dp66PApU40bsuQcaDZyWj5waJM/O3xuDRW3KND+ti/95pga7vfISEv0J3kTw==
+  dependencies:
+    "@solana/accounts" "8.7.0"
+    "@solana/addresses" "8.7.0"
+    "@solana/instruction-plans" "8.7.0"
+    "@solana/keys" "8.7.0"
+    "@solana/rpc-spec" "8.7.0"
+    "@solana/rpc-subscriptions-spec" "8.7.0"
+    "@solana/rpc-types" "8.7.0"
+    "@solana/signers" "8.7.0"
+    "@solana/transactions" "8.7.0"
+
+"@solana/program-client-core@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/program-client-core/-/program-client-core-8.7.0.tgz#f6eab343bdff982c9fe4296aab753cb511d924e8"
+  integrity sha512-3WDCyN1wC/NzB9iR1snecs/wN9KnlOoeIIUc8KbW4ZkyyDLgnLAPXuC+LqZg48bctm2x5d8thmBGGFmaFKKulw==
+  dependencies:
+    "@solana/accounts" "8.7.0"
+    "@solana/addresses" "8.7.0"
+    "@solana/codecs-core" "8.7.0"
+    "@solana/errors" "8.7.0"
+    "@solana/instruction-plans" "8.7.0"
+    "@solana/instructions" "8.7.0"
+    "@solana/plugin-interfaces" "8.7.0"
+    "@solana/rpc-api" "8.7.0"
+    "@solana/signers" "8.7.0"
+
+"@solana/programs@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/programs/-/programs-8.7.0.tgz#d03ad4620596628356a76531f06da138dccbcdd3"
+  integrity sha512-HczKdmMngUa58bVWrgiLeuweMGqdFLgpv8Wcg2r++Q6p8BtQLeKDKTXPJBsw4e0h2zART+Wvj1TVoYYwxWwmOQ==
+  dependencies:
+    "@solana/addresses" "8.7.0"
+    "@solana/errors" "8.7.0"
+
+"@solana/promises@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/promises/-/promises-8.7.0.tgz#3ce686c7c622357c790f886a9dae9986229eb91d"
+  integrity sha512-rhiUmRV/nEoCcJwpFNr4zfv0Wwkbs1xfikKuR1nehsbr2HH4UZW97ecZLtutgg+pCKXUrRjDS8fnK+K/8Vt98Q==
+
+"@solana/rpc-api@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/rpc-api/-/rpc-api-8.7.0.tgz#edc8833ca5b72bba71525e7221ec57b15d31ceab"
+  integrity sha512-uXzB79dGMSScvLXqba7O+/A8OHnUoqo1nYHf7mJbsVu75OfM+MOkgE0QNhZ+u+qzfNLhjuN8wew1A4LwK/K6yw==
+  dependencies:
+    "@solana/addresses" "8.7.0"
+    "@solana/codecs-core" "8.7.0"
+    "@solana/codecs-strings" "8.7.0"
+    "@solana/errors" "8.7.0"
+    "@solana/keys" "8.7.0"
+    "@solana/rpc-parsed-types" "8.7.0"
+    "@solana/rpc-spec" "8.7.0"
+    "@solana/rpc-transformers" "8.7.0"
+    "@solana/rpc-types" "8.7.0"
+    "@solana/transaction-messages" "8.7.0"
+    "@solana/transactions" "8.7.0"
+
+"@solana/rpc-parsed-types@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/rpc-parsed-types/-/rpc-parsed-types-8.7.0.tgz#f8b29b47859f7deef9e75f83d13a55b2b73de0d6"
+  integrity sha512-UtIIU8UVDcBFhX2l6R4OuxIo8zzsFq+LModFyIcaoltQhjFw/CXHY1lSoPTN7gNBOJMFiL/KmYWpN/Lx6uAmJA==
+
+"@solana/rpc-spec-types@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/rpc-spec-types/-/rpc-spec-types-8.7.0.tgz#066a2f9d4a6415da106bea6583fcc44843ad0e74"
+  integrity sha512-tUSHi1REv2fVCrv3PKakKq+8uuWmuwQ2lvZ1aN5xLChiQfE/lHRJcy30TUaLFtyfD9Fskc4wgd3uQEMqZsGZnQ==
+  dependencies:
+    "@solana/errors" "8.7.0"
+
+"@solana/rpc-spec@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/rpc-spec/-/rpc-spec-8.7.0.tgz#f2975c4a86a0466c776ebbbd00439038fab3a43d"
+  integrity sha512-nTOH12N13LTpQ8Q2jFZkJcGna/ECEERL8gEEVGvFAUYrcuDfAk5IP417zmm34g85jUSFT5Ay0XmXYUIOMMljTg==
+  dependencies:
+    "@solana/errors" "8.7.0"
+    "@solana/rpc-spec-types" "8.7.0"
+    "@solana/subscribable" "8.7.0"
+
+"@solana/rpc-subscriptions-api@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/rpc-subscriptions-api/-/rpc-subscriptions-api-8.7.0.tgz#de1fffd6753e1e515b2dae502b98e7b129d91bc9"
+  integrity sha512-Ajt+pmehcgg8vhmsRtTw/EekXY59rEkjFbSMWZ/iK1BIRe3CRGGXfYPLJI5Z+yDt5sQUIls9jstioKkyUWSpSw==
+  dependencies:
+    "@solana/addresses" "8.7.0"
+    "@solana/keys" "8.7.0"
+    "@solana/rpc-subscriptions-spec" "8.7.0"
+    "@solana/rpc-transformers" "8.7.0"
+    "@solana/rpc-types" "8.7.0"
+    "@solana/transaction-messages" "8.7.0"
+    "@solana/transactions" "8.7.0"
+
+"@solana/rpc-subscriptions-channel-websocket@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/rpc-subscriptions-channel-websocket/-/rpc-subscriptions-channel-websocket-8.7.0.tgz#66ff1fc5a9f5b77a8740d5d96f94f4406695f766"
+  integrity sha512-+5tjlc1HdkRgpHP/a2EAOcGErhVybCORfm5S6no3xult3y9mygu4xlkSu1dLJIe94QfMxNhpDOvtoimbofSPwg==
+  dependencies:
+    "@solana/errors" "8.7.0"
+    "@solana/functional" "8.7.0"
+    "@solana/rpc-subscriptions-spec" "8.7.0"
+    "@solana/subscribable" "8.7.0"
+    ws "^8.23.0"
+
+"@solana/rpc-subscriptions-spec@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/rpc-subscriptions-spec/-/rpc-subscriptions-spec-8.7.0.tgz#a46a2177699734e9b413095d6f28c698f3ea676b"
+  integrity sha512-IaUQO5B9KUz78TYUQZ1GnWABFHC8nKINSQr/Dq7b/lWl11PGRYNiPsMRmW8Kbgr22mWHRKfSnAbmEWw3UB7Adw==
+  dependencies:
+    "@solana/errors" "8.7.0"
+    "@solana/promises" "8.7.0"
+    "@solana/rpc-spec-types" "8.7.0"
+    "@solana/subscribable" "8.7.0"
+
+"@solana/rpc-subscriptions@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/rpc-subscriptions/-/rpc-subscriptions-8.7.0.tgz#9b428b00c0232f816765561e114a304363d36a67"
+  integrity sha512-Ff9JbPyZqVOoxlMxwzOyF4XJGd6MZPIUqze162p625AHFLlQkWcDLTvFxslwI45H6dHrxZef+z4hozAnEeZUCQ==
+  dependencies:
+    "@solana/errors" "8.7.0"
+    "@solana/fast-stable-stringify" "8.7.0"
+    "@solana/functional" "8.7.0"
+    "@solana/promises" "8.7.0"
+    "@solana/rpc-spec-types" "8.7.0"
+    "@solana/rpc-subscriptions-api" "8.7.0"
+    "@solana/rpc-subscriptions-channel-websocket" "8.7.0"
+    "@solana/rpc-subscriptions-spec" "8.7.0"
+    "@solana/rpc-transformers" "8.7.0"
+    "@solana/rpc-types" "8.7.0"
+    "@solana/subscribable" "8.7.0"
+
+"@solana/rpc-transformers@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/rpc-transformers/-/rpc-transformers-8.7.0.tgz#6a955c1108875fa42232b9297eecdf4730a1e624"
+  integrity sha512-AiVPkTqktIu2yN2hkhd4MPf/JVPdDo1wO0NYSYapFcJqHRGBnhzBL+FcJQElsZLlJGI7yZ/+vFq29g7N1mgofA==
+  dependencies:
+    "@solana/errors" "8.7.0"
+    "@solana/functional" "8.7.0"
+    "@solana/nominal-types" "8.7.0"
+    "@solana/rpc-spec-types" "8.7.0"
+    "@solana/rpc-types" "8.7.0"
+
+"@solana/rpc-transport-http@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/rpc-transport-http/-/rpc-transport-http-8.7.0.tgz#902b1707d8b26767c45740816fbb08b52dabad68"
+  integrity sha512-UKyrAAU1OPooWxEj0DqEvY9JK7u8odLySv8qvuB4AHvZQkTDKECm/XaHU2jKf1M+NI7bKGX3aWxtS1YWPxNr0w==
+  dependencies:
+    "@solana/errors" "8.7.0"
+    "@solana/rpc-spec" "8.7.0"
+    "@solana/rpc-spec-types" "8.7.0"
+    undici-types "^8.14.0"
+
+"@solana/rpc-types@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/rpc-types/-/rpc-types-8.7.0.tgz#e834bc55f4f968e15e642bfa8582c90a8c59a583"
+  integrity sha512-Yie9/KdBKGKfrbOydMxbah5ZGOe6oyC9PeRyLWq/58omHLKkod+HaWTA9POqMazVOihNNnHOc/jZD4TRntiBxA==
+  dependencies:
+    "@solana/addresses" "8.7.0"
+    "@solana/codecs-core" "8.7.0"
+    "@solana/codecs-numbers" "8.7.0"
+    "@solana/codecs-strings" "8.7.0"
+    "@solana/errors" "8.7.0"
+    "@solana/fixed-points" "8.7.0"
+    "@solana/nominal-types" "8.7.0"
+
+"@solana/rpc@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/rpc/-/rpc-8.7.0.tgz#65cadfe471b47a6d107b0bf06e82cb159a9ec0ca"
+  integrity sha512-upE8yfa6jC7ZwW2lN70mJG1zK056qFCTpZN9GJwWT2au7qZw2WKpGuCybYlIiN49KVK8p79Nn2Nu8ghoh72QmQ==
+  dependencies:
+    "@solana/errors" "8.7.0"
+    "@solana/fast-stable-stringify" "8.7.0"
+    "@solana/functional" "8.7.0"
+    "@solana/rpc-api" "8.7.0"
+    "@solana/rpc-spec" "8.7.0"
+    "@solana/rpc-spec-types" "8.7.0"
+    "@solana/rpc-transformers" "8.7.0"
+    "@solana/rpc-transport-http" "8.7.0"
+    "@solana/rpc-types" "8.7.0"
+
+"@solana/signers@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/signers/-/signers-8.7.0.tgz#f9226f0401560740016e6cb4c34d424f2689bdbb"
+  integrity sha512-/wmNYzFQnFuilAAhVY3JJ7wnSX73h2LP7YlaebF1LJ/WKvf1Xc2NdDWPJXkzt+r4GMjFymaKGdb/a9eRFnNxnw==
+  dependencies:
+    "@solana/addresses" "8.7.0"
+    "@solana/codecs-core" "8.7.0"
+    "@solana/errors" "8.7.0"
+    "@solana/instruction-plans" "8.7.0"
+    "@solana/instructions" "8.7.0"
+    "@solana/keys" "8.7.0"
+    "@solana/nominal-types" "8.7.0"
+    "@solana/offchain-messages" "8.7.0"
+    "@solana/transaction-messages" "8.7.0"
+    "@solana/transactions" "8.7.0"
+
 "@solana/spl-memo@^0.2.3":
   version "0.2.3"
   resolved "https://registry.npmjs.org/@solana/spl-memo/-/spl-memo-0.2.3.tgz"
@@ -380,6 +820,89 @@
     "@solana/buffer-layout" "^4.0.0"
     "@solana/buffer-layout-utils" "^0.2.0"
     buffer "^6.0.3"
+
+"@solana/subscribable@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/subscribable/-/subscribable-8.7.0.tgz#6f6ca8fce795a5b1e5ba283e00e5355b7a8af577"
+  integrity sha512-Fpap/HiKievfT2E6mFFewgyMGMy5YeC1CTPGj6Kd+6GeRFdPUKWmqKcihWKNNfRYvwaiSGWpuZJIMYZp4+wm5w==
+  dependencies:
+    "@solana/errors" "8.7.0"
+    "@solana/promises" "8.7.0"
+
+"@solana/sysvars@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/sysvars/-/sysvars-8.7.0.tgz#4627bf492abc1357619e8304a0b24a7f4dd5e22e"
+  integrity sha512-bBWN1w7CI12BXcAzk+YUu9EPjoReNP6QYneeLCCrjQUBOIHhiIRZR6Y8hbqPry91FZYBv/A0ORO8jDNqtZGPSA==
+  dependencies:
+    "@solana/accounts" "8.7.0"
+    "@solana/codecs-core" "8.7.0"
+    "@solana/codecs-data-structures" "8.7.0"
+    "@solana/codecs-numbers" "8.7.0"
+    "@solana/errors" "8.7.0"
+    "@solana/rpc-types" "8.7.0"
+
+"@solana/transaction-confirmation@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/transaction-confirmation/-/transaction-confirmation-8.7.0.tgz#3148d78e65363d0367203616302106cce6bcdbb4"
+  integrity sha512-4LAYqVw600FGEgLvGdd4QRs5RdZXgw8I1mCkLVNZ8L2a5o7WDtJa3OPkMORtzF6lt+AcuoCog2BeDj46ykfanA==
+  dependencies:
+    "@solana/addresses" "8.7.0"
+    "@solana/codecs-strings" "8.7.0"
+    "@solana/errors" "8.7.0"
+    "@solana/keys" "8.7.0"
+    "@solana/promises" "8.7.0"
+    "@solana/rpc" "8.7.0"
+    "@solana/rpc-subscriptions" "8.7.0"
+    "@solana/rpc-types" "8.7.0"
+    "@solana/transaction-messages" "8.7.0"
+    "@solana/transactions" "8.7.0"
+
+"@solana/transaction-introspection@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/transaction-introspection/-/transaction-introspection-8.7.0.tgz#ded2a6cd172b69bfc31f0ef7fcef5fa79d8461bb"
+  integrity sha512-GEifR4fWXGVvGsPYb3KFikuE/XmU4byQmHU2LleYzUVOEQaIW6iLzYwSUEXZzlTP+76F8Aj04KDLX3ZuXPvLZw==
+  dependencies:
+    "@solana/addresses" "8.7.0"
+    "@solana/codecs-core" "8.7.0"
+    "@solana/codecs-strings" "8.7.0"
+    "@solana/errors" "8.7.0"
+    "@solana/instructions" "8.7.0"
+    "@solana/rpc-types" "8.7.0"
+    "@solana/transaction-messages" "8.7.0"
+    "@solana/transactions" "8.7.0"
+
+"@solana/transaction-messages@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/transaction-messages/-/transaction-messages-8.7.0.tgz#6bc906b9cb04f0046c8c85f13f411a5e95dcfd7e"
+  integrity sha512-dStzJI2xjG6r9Oa1HME7Cv4UVZ/l5P51nz/ig0cAhZzsytjytzviPXzzc1of/1qwTPnby8+bC1HXBw+XliatGw==
+  dependencies:
+    "@solana/addresses" "8.7.0"
+    "@solana/codecs-core" "8.7.0"
+    "@solana/codecs-data-structures" "8.7.0"
+    "@solana/codecs-numbers" "8.7.0"
+    "@solana/errors" "8.7.0"
+    "@solana/functional" "8.7.0"
+    "@solana/instructions" "8.7.0"
+    "@solana/nominal-types" "8.7.0"
+    "@solana/rpc-types" "8.7.0"
+
+"@solana/transactions@8.7.0":
+  version "8.7.0"
+  resolved "https://registry.yarnpkg.com/@solana/transactions/-/transactions-8.7.0.tgz#266d836b65aace9a41eab24d64ae51504a72e7e0"
+  integrity sha512-4S752dzLB8E7aajZgJmO9bO1hEzsUyZ1psYpLrhFZbh+m7vh8L6LVdiow8IbyWeyqyWm+rRS2BtyqFmBRtZ9Kg==
+  dependencies:
+    "@solana/addresses" "8.7.0"
+    "@solana/codecs-core" "8.7.0"
+    "@solana/codecs-data-structures" "8.7.0"
+    "@solana/codecs-numbers" "8.7.0"
+    "@solana/codecs-strings" "8.7.0"
+    "@solana/errors" "8.7.0"
+    "@solana/functional" "8.7.0"
+    "@solana/instructions" "8.7.0"
+    "@solana/keys" "8.7.0"
+    "@solana/nominal-types" "8.7.0"
+    "@solana/rpc-types" "8.7.0"
+    "@solana/transaction-messages" "8.7.0"
 
 "@solana/web3.js@1.70.3", "@solana/web3.js@^1.32.0", "@solana/web3.js@^1.56.2", "@solana/web3.js@^1.70.3":
   version "1.70.3"
@@ -449,6 +972,13 @@
   resolved "https://registry.npmjs.org/@types/estree/-/estree-1.0.5.tgz"
   integrity sha512-/kYRxGDLWzHOB7q+wtSUQlFrtcdUccpfy+X+9iMBpHK8QLLhx2wIPYuS5DYtR9Wa/YlZAbIovy7qVdB1Aq6Lyw==
 
+"@types/hast@^3.0.4":
+  version "3.0.5"
+  resolved "https://registry.yarnpkg.com/@types/hast/-/hast-3.0.5.tgz#48020de4c0e63492f4ca9db42068c108f68b7f8f"
+  integrity sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==
+  dependencies:
+    "@types/unist" "*"
+
 "@types/invariant@2.2.35":
   version "2.2.35"
   resolved "https://registry.npmjs.org/@types/invariant/-/invariant-2.2.35.tgz"
@@ -467,15 +997,22 @@
     "@types/node" "*"
     form-data "^3.0.0"
 
-"@types/node@*", "@types/node@18.11.17":
-  version "18.11.17"
-  resolved "https://registry.npmjs.org/@types/node/-/node-18.11.17.tgz"
-  integrity sha512-HJSUJmni4BeDHhfzn6nF0sVmd1SMezP7/4F0Lq+aXzmp2xm9O7WXrUtHW/CHlYVtZUbByEvWidHqRtcJXGF2Ng==
+"@types/node@*", "@types/node@22.20.8":
+  version "22.20.8"
+  resolved "https://registry.yarnpkg.com/@types/node/-/node-22.20.8.tgz#8a267fcb53ca2c4777903d6db182da57184f5de2"
+  integrity sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==
+  dependencies:
+    undici-types "~6.21.0"
 
 "@types/node@^12.12.54":
   version "12.20.55"
   resolved "https://registry.npmjs.org/@types/node/-/node-12.20.55.tgz"
   integrity sha512-J8xLz7q2OFulZ2cyGTLE1TbbZcjpno7FaN6zdJNrgAdrJ+DZzh/uFR6YrTb4C+nXakvud8Q4+rbhoIWlYQbUFQ==
+
+"@types/unist@*":
+  version "3.0.3"
+  resolved "https://registry.yarnpkg.com/@types/unist/-/unist-3.0.3.tgz#acaab0f919ce69cce629c2d4ed2eb4adc1b6c20c"
+  integrity sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==
 
 "@types/ws@^7.4.4":
   version "7.4.7"
@@ -528,11 +1065,6 @@ ansi-regex@^6.0.1:
   version "6.0.1"
   resolved "https://registry.npmjs.org/ansi-regex/-/ansi-regex-6.0.1.tgz"
   integrity sha512-n5M855fKb2SsfMIiFFoVrABHJC8QtHwVx+mHWP3QcEqBHYienj5dHSgjbxtC0WEZXYt4wcD6zrQElDPhFuZgfA==
-
-ansi-sequence-parser@^1.1.0:
-  version "1.1.1"
-  resolved "https://registry.npmjs.org/ansi-sequence-parser/-/ansi-sequence-parser-1.1.1.tgz"
-  integrity sha512-vJXt3yiaUL4UU546s3rPXlsry/RnM730G1+HkpKE012AN0sx1eOrxSu95oKDIonskeLTijMgqWZ3uDEe3NFvyg==
 
 ansi-styles@^4.0.0, ansi-styles@^4.1.0:
   version "4.3.0"
@@ -679,6 +1211,13 @@ brace-expansion@^2.0.1:
   dependencies:
     balanced-match "^1.0.0"
 
+brace-expansion@^2.0.2:
+  version "2.1.8"
+  resolved "https://registry.yarnpkg.com/brace-expansion/-/brace-expansion-2.1.8.tgz#b4cf1e18069418e97732d5f30b39bb321c41bd9b"
+  integrity sha512-BnlDzDYQoplTsZSvPi86CNzmbcb07X8ufR8fk1zivaiEJlXJkiq1MQyDCVmlWcsWbj6aWXqHnrwwevbrm/Saig==
+  dependencies:
+    balanced-match "^1.0.0"
+
 braces@^3.0.2, braces@~3.0.2:
   version "3.0.2"
   resolved "https://registry.npmjs.org/braces/-/braces-3.0.2.tgz"
@@ -753,6 +1292,11 @@ camelcase@^6.0.0, camelcase@^6.2.1:
   resolved "https://registry.npmjs.org/camelcase/-/camelcase-6.3.0.tgz"
   integrity sha512-Gmy6FhYlCY7uOElZUSbxo2UCDH8owEk996gkbrpsgGtrJLM3J7jGxl9Ic7Qwwj4ivOE5AWZWRMecDdF7hqGjFA==
 
+chalk@5.6.2:
+  version "5.6.2"
+  resolved "https://registry.yarnpkg.com/chalk/-/chalk-5.6.2.tgz#b1238b6e23ea337af71c7f8a295db5af0c158aea"
+  integrity sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==
+
 chalk@^4.1.0:
   version "4.1.2"
   resolved "https://registry.npmjs.org/chalk/-/chalk-4.1.2.tgz"
@@ -803,6 +1347,11 @@ combined-stream@^1.0.8:
   integrity sha512-FQN4MRfuJeHf7cBbBMJFXhKSDq+2kAArBlmRBvcvFE5BB1HZKXtSFASDhdlz9zOYwxh8lDdnvmMOe/+5cdoEdg==
   dependencies:
     delayed-stream "~1.0.0"
+
+commander@15.1.0:
+  version "15.1.0"
+  resolved "https://registry.yarnpkg.com/commander/-/commander-15.1.0.tgz#397e6a353fda8e9d4e1eb9e3c0c28644cfd69406"
+  integrity sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==
 
 commander@^2.20.3:
   version "2.20.3"
@@ -902,6 +1451,11 @@ emoji-regex@^9.2.2:
   version "9.2.2"
   resolved "https://registry.npmjs.org/emoji-regex/-/emoji-regex-9.2.2.tgz"
   integrity sha512-L18DaJsXSUk2+42pv8mLs5jJT2hqFkFE4j21wOmgbUqsZ2hL72NsUU785g9RXgo3s0ZNgVl42TiHp3ZtOv/Vyg==
+
+entities@^4.5.0:
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/entities/-/entities-4.5.0.tgz#5d268ea5e7113ec74c4d033b79ea5a35a488fb48"
+  integrity sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==
 
 es6-object-assign@^1.1.0:
   version "1.1.0"
@@ -1365,11 +1919,6 @@ json-stringify-safe@^5.0.1:
   resolved "https://registry.npmjs.org/json-stringify-safe/-/json-stringify-safe-5.0.1.tgz"
   integrity sha512-ZClg6AaYvamvYEE82d3Iyd3vSSIjQ+odgjaTzRuO3s7toCdFKczob2i0zCh7JE8kWn17yvAWhUVxvqGwUalsRA==
 
-jsonc-parser@^3.2.0:
-  version "3.2.1"
-  resolved "https://registry.npmjs.org/jsonc-parser/-/jsonc-parser-3.2.1.tgz"
-  integrity sha512-AilxAyFOAcK5wA1+LeaySVBrHsGQvUFCDWXKpZjzaL0PqW+xfBOttn8GNtWKFWqneyMZj41MWF9Kl6iPWLwgOA==
-
 jsonparse@^1.2.0:
   version "1.3.1"
   resolved "https://registry.yarnpkg.com/jsonparse/-/jsonparse-1.3.1.tgz#3f4dae4a91fac315f71062f8521cc239f1366280"
@@ -1384,6 +1933,13 @@ lines-and-columns@^1.1.6:
   version "1.2.4"
   resolved "https://registry.npmjs.org/lines-and-columns/-/lines-and-columns-1.2.4.tgz"
   integrity sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==
+
+linkify-it@^5.0.4:
+  version "5.0.4"
+  resolved "https://registry.yarnpkg.com/linkify-it/-/linkify-it-5.0.4.tgz#a63a647abcbff071c2caaaa9051512bfd3faf851"
+  integrity sha512-LQa75vMl41qm+x6IfNJ36KR9eQwd+aKPJXe7CD1o2OWJvcWdSgN82g6uIO9JA4Z0z6jn5OLe70tcWUP/5OaLlg==
+  dependencies:
+    uc.micro "^2.0.0"
 
 load-tsconfig@^0.2.3:
   version "0.2.5"
@@ -1451,10 +2007,22 @@ make-error@^1.1.1:
   resolved "https://registry.npmjs.org/make-error/-/make-error-1.3.6.tgz"
   integrity sha512-s8UhlNe7vPKomQhC1qFelMokr/Sc3AgNbso3n74mVPA5LTZwkB9NlXf4XPamLxJE8h0gh73rM94xvwRT2CVInw==
 
-marked@^4.3.0:
-  version "4.3.0"
-  resolved "https://registry.npmjs.org/marked/-/marked-4.3.0.tgz"
-  integrity sha512-PRsaiG84bK+AMvxziE/lCFss8juXjNaWzVbN5tXAm4XjeaS9NAHhop+PjQxz2A9h8Q4M/xGmzP8vqNwy6JeK0A==
+markdown-it@^14.1.0:
+  version "14.3.4"
+  resolved "https://registry.yarnpkg.com/markdown-it/-/markdown-it-14.3.4.tgz#df8d248b6b6947ab5da2c9f3c718c58bc6a2b0bb"
+  integrity sha512-vUEFS8bf/dNIJm63whqq0fMbyOBtNkzyaph7AGs3TD5Mv7NHxWNw6FnG7lpHozWUVlG4gHKnZSI9ldUPDaDPHw==
+  dependencies:
+    argparse "^2.0.1"
+    entities "^4.5.0"
+    linkify-it "^5.0.4"
+    mdurl "^2.0.0"
+    punycode.js "^2.3.1"
+    uc.micro "^2.1.0"
+
+mdurl@^2.0.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/mdurl/-/mdurl-2.1.0.tgz#d711d3f7bce7f22c487c91be78545f356fa96573"
+  integrity sha512-1+HBaOx0zi/dQWht8rNv9MYf9qqpqL/kxI0hXImU6Y547zM6Sni8BQibt7ifgMcYtQg41ao3Ivd6cnSM86inpg==
 
 merge-stream@^2.0.0:
   version "2.0.0"
@@ -1505,12 +2073,19 @@ minimatch@^3.0.4:
   dependencies:
     brace-expansion "^1.1.7"
 
-minimatch@^9.0.1, minimatch@^9.0.3:
+minimatch@^9.0.1:
   version "9.0.3"
   resolved "https://registry.npmjs.org/minimatch/-/minimatch-9.0.3.tgz"
   integrity sha512-RHiac9mvaRw0x3AYRgDC1CxAP7HTcNrrECeA8YYJeWnpo+2Q5CegtZjaotWTWxDG3UeGA1coE05iH1mPjT/2mg==
   dependencies:
     brace-expansion "^2.0.1"
+
+minimatch@^9.0.5:
+  version "9.0.9"
+  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-9.0.9.tgz#9b0cb9fcb78087f6fd7eababe2511c4d3d60574e"
+  integrity sha512-OBwBN9AL4dqmETlpS2zasx+vTeWclWzkblfZk7KTA5j3jeOONz/tRCnZomUyvNg83wL5Zv9Ss6HMJXAgL8R2Yg==
+  dependencies:
+    brace-expansion "^2.0.2"
 
 "minipass@^5.0.0 || ^6.0.2 || ^7.0.0":
   version "7.0.4"
@@ -1697,6 +2272,11 @@ prettier@2.6.2, prettier@^2.5.1:
   resolved "https://registry.npmjs.org/prettier/-/prettier-2.6.2.tgz"
   integrity sha512-PkUpF+qoXTqhOeWL9fu7As8LXsIUZ1WYaJiY/a7McAQzxjk82OF0tibkFXVCDImZtWxbvojFjerkiLb0/q8mew==
 
+punycode.js@^2.3.1:
+  version "2.3.1"
+  resolved "https://registry.yarnpkg.com/punycode.js/-/punycode.js-2.3.1.tgz#6b53e56ad75588234e79f4affa90972c7dd8cdb7"
+  integrity sha512-uxFIHU0YlHYhDQtV4R9J6a52SLx28BCjT+4ieh7IGbgwVJWO+km431c4yRlREUAsAmt/uMjQUyQHNEPf0M39CA==
+
 punycode@^2.1.0:
   version "2.3.1"
   resolved "https://registry.npmjs.org/punycode/-/punycode-2.3.1.tgz"
@@ -1808,16 +2388,6 @@ shebang-regex@^3.0.0:
   resolved "https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz"
   integrity sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==
 
-shiki@^0.14.7:
-  version "0.14.7"
-  resolved "https://registry.npmjs.org/shiki/-/shiki-0.14.7.tgz"
-  integrity sha512-dNPAPrxSc87ua2sKJ3H5dQ/6ZaY8RNnaAqK+t0eG7p0Soi2ydiqbGOTaZCqaYvA/uZYfS1LJnemt3Q+mSfcPCg==
-  dependencies:
-    ansi-sequence-parser "^1.1.0"
-    jsonc-parser "^3.2.0"
-    vscode-oniguruma "^1.7.0"
-    vscode-textmate "^8.0.0"
-
 signal-exit@^3.0.3:
   version "3.0.7"
   resolved "https://registry.npmjs.org/signal-exit/-/signal-exit-3.0.7.tgz"
@@ -1855,7 +2425,16 @@ spok@^1.4.3:
   dependencies:
     ansicolors "~0.3.2"
 
-"string-width-cjs@npm:string-width@^4.2.0", string-width@^4.1.0, string-width@^4.2.0:
+"string-width-cjs@npm:string-width@^4.2.0":
+  version "4.2.3"
+  resolved "https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz"
+  integrity sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==
+  dependencies:
+    emoji-regex "^8.0.0"
+    is-fullwidth-code-point "^3.0.0"
+    strip-ansi "^6.0.1"
+
+string-width@^4.1.0, string-width@^4.2.0:
   version "4.2.3"
   resolved "https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz"
   integrity sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==
@@ -1873,7 +2452,14 @@ string-width@^5.0.1, string-width@^5.1.2:
     emoji-regex "^9.2.2"
     strip-ansi "^7.0.1"
 
-"strip-ansi-cjs@npm:strip-ansi@^6.0.1", strip-ansi@^6.0.0, strip-ansi@^6.0.1:
+"strip-ansi-cjs@npm:strip-ansi@^6.0.1":
+  version "6.0.1"
+  resolved "https://registry.npmjs.org/strip-ansi/-/strip-ansi-6.0.1.tgz"
+  integrity sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==
+  dependencies:
+    ansi-regex "^5.0.1"
+
+strip-ansi@^6.0.0, strip-ansi@^6.0.1:
   version "6.0.1"
   resolved "https://registry.npmjs.org/strip-ansi/-/strip-ansi-6.0.1.tgz"
   integrity sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==
@@ -2078,20 +2664,36 @@ turbo@1.6.3:
     turbo-windows-64 "1.6.3"
     turbo-windows-arm64 "1.6.3"
 
-typedoc@^0.25.7:
-  version "0.25.7"
-  resolved "https://registry.npmjs.org/typedoc/-/typedoc-0.25.7.tgz"
-  integrity sha512-m6A6JjQRg39p2ZVRIN3NKXgrN8vzlHhOS+r9ymUYtcUP/TIQPvWSq7YgE5ZjASfv5Vd5BW5xrir6Gm2XNNcOow==
+typedoc@0.27.9:
+  version "0.27.9"
+  resolved "https://registry.yarnpkg.com/typedoc/-/typedoc-0.27.9.tgz#5e0a7bc32bfc7bd0b70a353f4f1d5cba3d667c46"
+  integrity sha512-/z585740YHURLl9DN2jCWe6OW7zKYm6VoQ93H0sxZ1cwHQEQrUn5BJrEnkWhfzUdyO+BLGjnKUZ9iz9hKloFDw==
   dependencies:
+    "@gerrit0/mini-shiki" "^1.24.0"
     lunr "^2.3.9"
-    marked "^4.3.0"
-    minimatch "^9.0.3"
-    shiki "^0.14.7"
+    markdown-it "^14.1.0"
+    minimatch "^9.0.5"
+    yaml "^2.6.1"
 
-typescript@*, typescript@4.9.4:
-  version "4.9.4"
-  resolved "https://registry.yarnpkg.com/typescript/-/typescript-4.9.4.tgz#a2a3d2756c079abda241d75f149df9d561091e78"
-  integrity sha512-Uz+dTXYzxXXbsFpM86Wh3dKCxrQqUcVMxwU54orwlJjOpO3ao8L7j5lH+dWfTwgCwIuM9GQ2kvVotzYJMXTBZg==
+typescript@*, typescript@5.7.3:
+  version "5.7.3"
+  resolved "https://registry.yarnpkg.com/typescript/-/typescript-5.7.3.tgz#919b44a7dbb8583a9b856d162be24a54bf80073e"
+  integrity sha512-84MVSjMEHP+FQRPy3pX9sTVV/INIex71s9TL2Gm5FG/WG1SqXeKyZ0k7/blY/4FdOzI12CBy1vGc4og/eus0fw==
+
+uc.micro@^2.0.0, uc.micro@^2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/uc.micro/-/uc.micro-2.1.0.tgz#f8d3f7d0ec4c3dea35a7e3c8efa4cb8b45c9e7ee"
+  integrity sha512-ARDJmphmdvUk6Glw7y9DQ2bFkKBHwQHLi2lsaH6PPmz/Ka9sFOBsBluozhDltWmnv9u/cF6Rt87znRTPV+yp/A==
+
+undici-types@^8.14.0:
+  version "8.14.1"
+  resolved "https://registry.yarnpkg.com/undici-types/-/undici-types-8.14.1.tgz#f6ab3d9e8cc3facb3844ef358ae183088f71df1b"
+  integrity sha512-yzyRonQ9qjBl2nyeY0t5/7K6j54Liqfi7zPRCn+GH1a+sIAUG+PMatjpIeKyZKgphmKmvtl5nX7xa3J6RJMqgQ==
+
+undici-types@~6.21.0:
+  version "6.21.0"
+  resolved "https://registry.yarnpkg.com/undici-types/-/undici-types-6.21.0.tgz#691d00af3909be93a7faa13be61b3a5b50ef12cb"
+  integrity sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==
 
 utf-8-validate@^5.0.2:
   version "5.0.10"
@@ -2120,16 +2722,6 @@ v8-compile-cache-lib@^3.0.1:
   version "3.0.1"
   resolved "https://registry.npmjs.org/v8-compile-cache-lib/-/v8-compile-cache-lib-3.0.1.tgz"
   integrity sha512-wa7YjyUGfNZngI/vtK0UHAN+lgDCxBPCylVXGp0zu59Fz5aiGtNXaq3DhIov063MorB+VfufLh3JlF2KdTK3xg==
-
-vscode-oniguruma@^1.7.0:
-  version "1.7.0"
-  resolved "https://registry.npmjs.org/vscode-oniguruma/-/vscode-oniguruma-1.7.0.tgz"
-  integrity sha512-L9WMGRfrjOhgHSdOYgCt/yRMsXzLDJSL7BPrOZt73gU0iWO4mpqzqQzOz5srxqTvMBaR0XZTSrVWo4j55Rc6cA==
-
-vscode-textmate@^8.0.0:
-  version "8.0.0"
-  resolved "https://registry.npmjs.org/vscode-textmate/-/vscode-textmate-8.0.0.tgz"
-  integrity sha512-AFbieoL7a5LMqcnOF04ji+rpXadgOXnZsxQr//r83kLPr7biP7am3g9zbaZIaBGwBRWeSvoMD4mgPdX3e4NWBg==
 
 webidl-conversions@^3.0.0:
   version "3.0.1"
@@ -2182,7 +2774,16 @@ workerpool@6.2.1:
   resolved "https://registry.npmjs.org/workerpool/-/workerpool-6.2.1.tgz"
   integrity sha512-ILEIE97kDZvF9Wb9f6h5aXK4swSlKGUcOEGiIYb2OOu/IrDU9iwj0fD//SsA6E5ibwJxpEvhullJY4Sl4GcpAw==
 
-"wrap-ansi-cjs@npm:wrap-ansi@^7.0.0", wrap-ansi@^7.0.0:
+"wrap-ansi-cjs@npm:wrap-ansi@^7.0.0":
+  version "7.0.0"
+  resolved "https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz"
+  integrity sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==
+  dependencies:
+    ansi-styles "^4.0.0"
+    string-width "^4.1.0"
+    strip-ansi "^6.0.0"
+
+wrap-ansi@^7.0.0:
   version "7.0.0"
   resolved "https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz"
   integrity sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==
@@ -2210,6 +2811,11 @@ ws@^7.4.5:
   resolved "https://registry.yarnpkg.com/ws/-/ws-7.5.10.tgz#58b5c20dc281633f6c19113f39b349bd8bd558d9"
   integrity sha512-+dbF1tHwZpXcbOJdVOkzLDxZP1ailvSxM6ZweXTegylPny803bFhA+vqBYw4s31NSAk4S2Qz+AKXK9a4wkdjcQ==
 
+ws@^8.23.0:
+  version "8.23.4"
+  resolved "https://registry.yarnpkg.com/ws/-/ws-8.23.4.tgz#b941c4bfdb8c3c2388b522115b31de6044acc734"
+  integrity sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==
+
 ws@^8.5.0:
   version "8.11.0"
   resolved "https://registry.npmjs.org/ws/-/ws-8.11.0.tgz"
@@ -2229,6 +2835,11 @@ yaml@^2.3.4:
   version "2.4.1"
   resolved "https://registry.npmjs.org/yaml/-/yaml-2.4.1.tgz"
   integrity sha512-pIXzoImaqmfOrL7teGUBt/T7ZDnyeGBWyXQBvOVhLkWLN37GXv8NMLK406UY6dS51JfcQHsmcW5cJ441bHg6Lg==
+
+yaml@^2.6.1:
+  version "2.9.1"
+  resolved "https://registry.yarnpkg.com/yaml/-/yaml-2.9.1.tgz#c16233fb31944e705cfefaff38795587f57588ce"
+  integrity sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==
 
 yargs-parser@20.2.4, yargs-parser@^20.2.2:
   version "20.2.4"

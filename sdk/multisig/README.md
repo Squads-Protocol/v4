@@ -18,6 +18,28 @@ or yarn:
 yarn add @sqds/multisig
 ```
 
+## Optional Kit support for vault execution
+
+For clusters that accept native V1 messages, use Node.js 22.12 or newer
+and install both optional peers alongside the SDK.
+
+```sh
+npm install @solana/kit@^8.7.0 @solana/compat@^8.7.0
+```
+
+Import `vaultTransactionExecuteV1` from `@sqds/multisig/kit`. Pass the same
+connection, fee payer, multisig PDA, transaction index and member as for
+`transactions.vaultTransactionExecute`. Replace the blockhash string with a
+Kit `lifetime` (blockhash and last valid block height). Supply a positive
+`computeUnitLimit` and `loadedAccountsDataSizeLimit` in bytes. The optional
+`priorityFeeLamports` is a total in lamports and defaults to zero.
+
+The result is an unsigned Kit message. The member and fee payer must sign
+before sending. The proposal and its stored message are unchanged. V1 inlines
+the accounts in the outer message, so a large proposal may exceed its size limit.
+Use the existing v0 builder when outer lookup tables are needed. The default SDK
+entry point does not load Kit.
+
 ## Get Started
 
 First, get the multisig account address:

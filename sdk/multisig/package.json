@@ -12,14 +12,21 @@
       "import": "./lib/index.mjs",
       "default": "./lib/index.js"
     },
+    "./kit": {
+      "types": "./lib/kit.d.ts",
+      "require": "./lib/kit.js",
+      "import": "./lib/kit.mjs",
+      "default": "./lib/kit.js"
+    },
     "./package.json": "./package.json"
   },
   "license": "MIT",
   "sideEffects": false,
   "scripts": {
-    "build:js": "tsup src/index.ts --format esm,cjs --outDir lib",
+    "build:js": "tsup src/index.ts src/kit.ts --format esm,cjs --outDir lib",
     "build:types": "tsc --emitDeclarationOnly",
     "build": "yarn build:js && yarn build:types",
+    "test:kit": "yarn build && node --test tests/kit-v1.test.mjs",
     "generate": "yarn solita",
     "ts": "tsc --noEmit",
     "prepare:canary": "yarn build && npm version --prerelease --preid=canary"
@@ -37,12 +44,26 @@
     "invariant": "2.2.4"
   },
   "devDependencies": {
+    "@solana/compat": "8.7.0",
+    "@solana/kit": "8.7.0",
     "@metaplex-foundation/solita": "0.20.0",
     "@types/invariant": "2.2.35",
-    "@types/node": "18.11.17",
+    "@types/node": "22.20.8",
     "tsup": "^8.0.2",
-    "typedoc": "^0.25.7",
+    "typedoc": "0.27.9",
     "typescript": "*"
+  },
+  "peerDependencies": {
+    "@solana/compat": "^8.7.0",
+    "@solana/kit": "^8.7.0"
+  },
+  "peerDependenciesMeta": {
+    "@solana/compat": {
+      "optional": true
+    },
+    "@solana/kit": {
+      "optional": true
+    }
   },
   "engines": {
     "node": ">=14"

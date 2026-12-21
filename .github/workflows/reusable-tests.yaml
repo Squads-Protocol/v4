@@ -53,6 +53,9 @@ jobs:
       - name: Yarn Install
         run: yarn install --immutable
 
+      - name: Test Kit transaction builder
+        run: yarn workspace @sqds/multisig test:kit
+
       - name: Cache Solita Build Dependencies
         uses: actions/cache@v3
         id: cache-solita-build-dependencies
