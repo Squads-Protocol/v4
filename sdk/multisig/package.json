@@ -5,6 +5,11 @@
   "main": "lib/index.js",
   "module": "lib/index.mjs",
   "types": "lib/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "kit": ["lib/kit.d.ts"]
+    }
+  },
   "exports": {
     ".": {
       "types": "./lib/index.d.ts",
