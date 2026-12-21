@@ -60,6 +60,15 @@ This specifies a custom derivation path. You can read more about it [here](https
 
 # 3. Commands
 
+Commands that display a message hash before signing check the blockhash again
+after you sign. If the RPC no longer recognizes it, the CLI stops before
+submitting. Run the command again and verify the new message hash.
+
+On these commands, `--max-retries N` limits how many times the RPC node
+rebroadcasts the signed transaction. Omit it for the node default. A value of
+`0` disables rebroadcasts and still waits for confirmation. If the CLI reports
+an uncertain outcome, check the printed signature before trying again.
+
 ## Config Transaction Create
 
 ### Description

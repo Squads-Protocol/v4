@@ -36,7 +36,7 @@ use squads_multisig::vault_transaction::VaultTransactionMessageExt;
 use crate::command::transfer_common::{
     fetch_mint_decimals, format_token_amount, resolve_recipient_token_account,
 };
-use crate::utils::{create_signer_from_path, send_and_confirm_transaction};
+use crate::utils::{create_signer_from_path, ReviewedTransactionOptions};
 
 /// Create and activate a vault transaction that transfers SOL or SPL tokens from the vault.
 #[derive(Args)]
@@ -88,6 +88,9 @@ pub struct InitiateTransfer {
     #[arg(long)]
     priority_fee_lamports: Option<u64>,
 
+    #[command(flatten)]
+    submission: ReviewedTransactionOptions,
+
     /// Approve the proposal atomically in the same transaction.
     /// Note: This only works if the proposer has Vote permission.
     #[arg(long)]
@@ -106,6 +109,7 @@ impl InitiateTransfer {
             memo,
             vault_index,
             priority_fee_lamports,
+            submission,
             token_amount_u64,
             token_mint_address,
             recipient,
@@ -310,7 +314,7 @@ impl InitiateTransfer {
         let transaction = VersionedTransaction::try_new(VersionedMessage::V0(message), &signers)
             .expect("Failed to create transaction");
 
-        let signature = send_and_confirm_transaction(&transaction, &rpc_client).await?;
+        let signature = submission.send(&transaction, &rpc_client).await?;
 
         if approve {
             println!(

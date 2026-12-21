@@ -30,7 +30,7 @@ use squads_multisig::squads_multisig_program::{
 };
 use squads_multisig::state::{ConfigAction, Period, Permission, Permissions};
 
-use crate::utils::{create_signer_from_path, send_and_confirm_transaction};
+use crate::utils::{create_signer_from_path, ReviewedTransactionOptions};
 
 /// Create a new config transaction (add/remove member, change threshold, etc.) and activate its proposal.
 #[derive(Args)]
@@ -66,6 +66,9 @@ pub struct ConfigTransactionCreate {
     #[arg(long)]
     priority_fee_lamports: Option<u64>,
 
+    #[command(flatten)]
+    submission: ReviewedTransactionOptions,
+
     /// Approve the proposal atomically in the same transaction.
     /// Note: This only works if the proposer has Vote permission.
     #[arg(long)]
@@ -83,6 +86,7 @@ impl ConfigTransactionCreate {
             action,
             memo,
             priority_fee_lamports,
+            submission,
             approve,
         } = self;
 
@@ -244,7 +248,7 @@ impl ConfigTransactionCreate {
         let transaction = VersionedTransaction::try_new(VersionedMessage::V0(message), &signers)
             .expect("Failed to create transaction");
 
-        let signature = send_and_confirm_transaction(&transaction, &rpc_client).await?;
+        let signature = submission.send(&transaction, &rpc_client).await?;
 
         if approve {
             println!(

@@ -23,7 +23,7 @@ use squads_multisig::squads_multisig_program::instruction::ProposalCancel;
 use squads_multisig::squads_multisig_program::instruction::ProposalReject;
 use squads_multisig::squads_multisig_program::ProposalVoteArgs;
 
-use crate::utils::{create_signer_from_path, send_and_confirm_transaction};
+use crate::utils::{create_signer_from_path, ReviewedTransactionOptions};
 
 /// Cast an approve or reject vote on an existing proposal.
 #[derive(Args)]
@@ -59,6 +59,9 @@ pub struct ProposalVote {
     #[arg(long)]
     priority_fee_lamports: Option<u64>,
 
+    #[command(flatten)]
+    submission: ReviewedTransactionOptions,
+
     /// Path to the Fee Payer Keypair
     #[arg(long)]
     fee_payer_keypair: Option<String>,
@@ -75,6 +78,7 @@ impl ProposalVote {
             action,
             memo,
             priority_fee_lamports,
+            submission,
             fee_payer_keypair,
         } = self;
 
@@ -187,7 +191,7 @@ impl ProposalVote {
         let transaction = VersionedTransaction::try_new(VersionedMessage::V0(message), &signers)
             .expect("Failed to create transaction");
 
-        let signature = send_and_confirm_transaction(&transaction, &rpc_client).await?;
+        let signature = submission.send(&transaction, &rpc_client).await?;
 
         println!(
             "✅ Casted {} vote. Signature: {}",

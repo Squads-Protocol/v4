@@ -37,7 +37,7 @@ use crate::command::transfer_common::{
     fetch_mint_decimals_and_token_program, format_token_amount, parse_pubkey,
     resolve_recipient_token_account,
 };
-use crate::utils::{create_signer_from_path, send_and_confirm_transaction};
+use crate::utils::{create_signer_from_path, ReviewedTransactionOptions};
 
 /// Batch native SOL (`SystemProgram::transfer`) and SPL token transfers from the vault in one
 /// Squads vault transaction. Pass each leg with `--transfer` (repeatable):
@@ -81,6 +81,9 @@ pub struct InitiateBatchTransfer {
     /// Compute unit price for the outer transaction (default 200000, same as initiate-transfer).
     #[arg(long)]
     priority_fee_lamports: Option<u64>,
+
+    #[command(flatten)]
+    submission: ReviewedTransactionOptions,
 
     /// Approve the proposal atomically in the same transaction.
     /// Note: This only works if the proposer has Vote permission.
@@ -155,6 +158,7 @@ impl InitiateBatchTransfer {
             memo,
             vault_index,
             priority_fee_lamports,
+            submission,
             approve,
         } = self;
 
@@ -400,7 +404,7 @@ impl InitiateBatchTransfer {
         let transaction = VersionedTransaction::try_new(VersionedMessage::V0(message), &signers)
             .expect("Failed to create transaction");
 
-        let signature = send_and_confirm_transaction(&transaction, &rpc_client).await?;
+        let signature = submission.send(&transaction, &rpc_client).await?;
 
         if approve {
             println!(

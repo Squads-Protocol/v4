@@ -30,7 +30,7 @@ use squads_multisig::squads_multisig_program::ProposalVoteArgs;
 use squads_multisig::squads_multisig_program::VaultTransactionCreateArgs;
 use squads_multisig::state::Permission;
 
-use crate::utils::{create_signer_from_path, send_and_confirm_transaction};
+use crate::utils::{create_signer_from_path, ReviewedTransactionOptions};
 
 /// Create and activate a vault transaction that upgrades a BPF upgradeable program.
 #[derive(Args)]
@@ -77,6 +77,9 @@ pub struct InitiateProgramUpgrade {
     #[arg(long)]
     priority_fee_lamports: Option<u64>,
 
+    #[command(flatten)]
+    submission: ReviewedTransactionOptions,
+
     /// Approve the proposal atomically in the same transaction.
     /// Note: This only works if the proposer has Vote permission.
     #[arg(long)]
@@ -94,6 +97,7 @@ impl InitiateProgramUpgrade {
             memo,
             vault_index,
             priority_fee_lamports,
+            submission,
             buffer_address,
             program_to_upgrade_id,
             spill_address,
@@ -268,7 +272,7 @@ impl InitiateProgramUpgrade {
         let transaction = VersionedTransaction::try_new(VersionedMessage::V0(message), &signers)
             .expect("Failed to create transaction");
 
-        let signature = send_and_confirm_transaction(&transaction, &rpc_client).await?;
+        let signature = submission.send(&transaction, &rpc_client).await?;
 
         if approve {
             println!(
