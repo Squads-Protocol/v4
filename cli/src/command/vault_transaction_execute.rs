@@ -9,12 +9,14 @@ use solana_sdk::instruction::Instruction;
 use solana_sdk::message::v0::Message;
 use solana_sdk::message::VersionedMessage;
 use solana_sdk::pubkey::Pubkey;
+use solana_sdk::signature::Signature;
 use solana_sdk::transaction::VersionedTransaction;
 use squads_multisig::anchor_lang::{AccountDeserialize, InstructionData};
 use squads_multisig::pda::{
     get_ephemeral_signer_pda, get_proposal_pda, get_transaction_pda, get_vault_pda,
 };
 use squads_multisig::solana_rpc_client::nonblocking::rpc_client::RpcClient;
+use squads_multisig::solana_rpc_client_api::response::RpcSimulateTransactionResult;
 use squads_multisig::squads_multisig_program::accounts::VaultTransactionExecute as VaultTransactionExecuteAccounts;
 use squads_multisig::squads_multisig_program::anchor_lang::ToAccountMetas;
 use squads_multisig::squads_multisig_program::instruction::VaultTransactionExecute as VaultTransactionExecuteData;
@@ -51,8 +53,13 @@ pub struct VaultTransactionExecute {
     #[arg(long)]
     priority_fee_lamports: Option<u64>,
 
+    /// Fixed compute limit, or the ceiling when estimation is enabled.
     #[arg(long)]
     compute_unit_limit: Option<u32>,
+
+    /// Simulate before signing and add 10% to the measured compute usage.
+    #[arg(long)]
+    estimate_compute_unit_limit: bool,
 
     #[arg(long)]
     extra_keypair: Option<String>,
@@ -60,6 +67,23 @@ pub struct VaultTransactionExecute {
     /// Path to the Fee Payer Keypair
     #[arg(long)]
     fee_payer_keypair: Option<String>,
+}
+
+const MAX_COMPUTE_UNITS: u32 = 1_400_000;
+
+fn estimated_limit(
+    result: RpcSimulateTransactionResult,
+    ceiling: u32,
+) -> eyre::Result<Instruction> {
+    if let Some(err) = result.err {
+        eyre::bail!("Vault execution simulation failed: {err}");
+    }
+    let consumed = result
+        .units_consumed
+        .filter(|&units| units > 0 && units <= u64::from(ceiling))
+        .ok_or_else(|| eyre::eyre!("Simulation returned no usable compute estimate"))?;
+    let limit = (consumed * 11).div_ceil(10).min(u64::from(ceiling)) as u32;
+    Ok(ComputeBudgetInstruction::set_compute_unit_limit(limit))
 }
 
 impl VaultTransactionExecute {
@@ -72,6 +96,7 @@ impl VaultTransactionExecute {
             transaction_index,
             priority_fee_lamports,
             compute_unit_limit,
+            estimate_compute_unit_limit,
             extra_keypair,
             fee_payer_keypair,
         } = self;
@@ -114,6 +139,22 @@ impl VaultTransactionExecute {
         println!("Multisig Key:       {}", multisig_pubkey);
         println!("Transaction Index:       {}", transaction_index);
         println!();
+
+        let limit = if estimate_compute_unit_limit {
+            let ceiling = compute_unit_limit.unwrap_or(MAX_COMPUTE_UNITS);
+            eyre::ensure!(
+                (1..=MAX_COMPUTE_UNITS).contains(&ceiling),
+                "Invalid compute ceiling"
+            );
+            println!("Simulated compute limit capped at {ceiling} units");
+            println!(
+                "Price per compute unit: {} micro-lamports",
+                priority_fee_lamports.unwrap_or(5000)
+            );
+            ceiling
+        } else {
+            compute_unit_limit.unwrap_or(200_000)
+        };
 
         let proceed = Confirm::new()
             .with_prompt("Do you want to proceed?")
@@ -173,25 +214,32 @@ impl VaultTransactionExecute {
 
         let payer = fee_payer.unwrap_or(transaction_creator);
 
-        let message = Message::try_compile(
-            &payer,
-            &[
-                ComputeBudgetInstruction::set_compute_unit_limit(
-                    compute_unit_limit.unwrap_or(200_000),
-                ),
-                ComputeBudgetInstruction::set_compute_unit_price(
-                    priority_fee_lamports.unwrap_or(5000),
-                ),
-                Instruction {
-                    accounts: vault_transaction_account_metas,
-                    data: VaultTransactionExecuteData {}.data(),
-                    program_id,
-                },
-            ],
-            &remaining_account_metas.1.as_slice(),
-            blockhash,
-        )
-        .unwrap();
+        let mut instructions = [
+            ComputeBudgetInstruction::set_compute_unit_limit(limit),
+            ComputeBudgetInstruction::set_compute_unit_price(priority_fee_lamports.unwrap_or(5000)),
+            Instruction {
+                accounts: vault_transaction_account_metas,
+                data: VaultTransactionExecuteData {}.data(),
+                program_id,
+            },
+        ];
+        let compile = |instructions: &[Instruction]| {
+            Message::try_compile(&payer, instructions, &remaining_account_metas.1, blockhash)
+        };
+        let mut message = compile(&instructions)?;
+        if estimate_compute_unit_limit {
+            // RPC simulation skips signature verification. Only sign the final message.
+            let probe = VersionedTransaction {
+                signatures: vec![
+                    Signature::default();
+                    message.header.num_required_signatures.into()
+                ],
+                message: VersionedMessage::V0(message),
+            };
+            let result = rpc_client.simulate_transaction(&probe).await?.value;
+            instructions[0] = estimated_limit(result, limit)?;
+            message = compile(&instructions)?;
+        }
 
         let mut signers = vec![&*transaction_creator_keypair];
         if let Some(ref fee_payer_kp) = fee_payer_keypair {
@@ -304,4 +352,66 @@ pub async fn message_to_execute_account_metas(
     }
 
     (account_metas, address_lookup_table_accounts)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use clap::Parser;
+
+    fn simulation(units: Option<u64>) -> RpcSimulateTransactionResult {
+        serde_json::from_value(serde_json::json!({"err": null, "unitsConsumed": units})).unwrap()
+    }
+
+    #[test]
+    fn estimate_rounds_up_and_respects_the_ceiling() {
+        for (used, ceiling, expected) in [
+            (100_001, 200_000, 110_002),
+            (195_000, 200_000, 200_000),
+            (1_300_000, MAX_COMPUTE_UNITS, MAX_COMPUTE_UNITS),
+        ] {
+            assert_eq!(
+                estimated_limit(simulation(Some(used)), ceiling).unwrap(),
+                ComputeBudgetInstruction::set_compute_unit_limit(expected)
+            );
+        }
+    }
+
+    #[test]
+    fn rejects_failed_simulations_and_invalid_measurements() {
+        let mut failed = simulation(Some(100));
+        failed.err = Some(solana_sdk::transaction::TransactionError::BlockhashNotFound);
+        assert!(estimated_limit(failed, 200_000).is_err());
+        for units in [None, Some(0), Some(200_001), Some(u64::MAX)] {
+            assert!(estimated_limit(simulation(units), 200_000).is_err());
+        }
+    }
+
+    #[test]
+    fn estimation_is_opt_in() {
+        let mut args = vec![
+            "squads-multisig-cli",
+            "vault-transaction-execute",
+            "--keypair",
+            "keypair.json",
+            "--transaction-index",
+            "1",
+            "--multisig-pubkey",
+            "multisig",
+            "--compute-unit-limit",
+            "300000",
+        ];
+        for enabled in [false, true] {
+            if enabled {
+                args.push("--estimate-compute-unit-limit");
+            }
+            let crate::Command::VaultTransactionExecute(command) =
+                crate::App::try_parse_from(&args).unwrap().command
+            else {
+                panic!("unexpected command");
+            };
+            assert_eq!(command.estimate_compute_unit_limit, enabled);
+            assert_eq!(command.compute_unit_limit, Some(300_000));
+        }
+    }
 }

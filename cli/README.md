@@ -321,7 +321,9 @@ In this example, a new transaction with the specified message is proposed in the
 
 ### Description
 
-Executes a transaction once its proposal has reachen threshold.
+Executes a vault transaction once its proposal reaches the approval threshold.
+
+By default the command requests 200,000 compute units. Pass `--compute-unit-limit` to set a fixed limit. To estimate it instead, add `--estimate-compute-unit-limit`. The CLI simulates the unsigned execution once, adds 10% to the measured usage and rounds up. With estimation enabled, `--compute-unit-limit` sets the ceiling (default 1,400,000). A failed simulation or missing estimate stops execution before signing.
 
 ### Syntax
 
